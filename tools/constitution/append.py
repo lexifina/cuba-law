@@ -129,5 +129,93 @@ Source-sha256: {SHA}
                     '-F', '-'], cwd=repo, input=msg, text=True, encoding='utf-8', env=env, check=True)
 
 
-if __name__ == '__main__':
+# ---------------------------------------------------------------------------------------------------------------
+# Texto de referencia nombrado por el Artículo 16: la Carta de las Naciones Unidas, en español (uno de sus cinco
+# textos igualmente auténticos), de la página oficial de las Naciones Unidas.
+#
+#     python -X utf8 tools/constitution/append.py --international
+#
+# Escribe international/charter-of-the-united-nations/: preambule.md, art-NNN.md (un archivo por artículo),
+# structure.md (los títulos de los capítulos y el artículo al que preceden) y README.md. Control: cada archivo
+# figura en el texto de la página y los archivos unidos igualan ese texto ("N/N"). Commit con Kind: reference;
+# fecha de autor 1970-01-01 (la Carta entró en vigor el 24 de octubre de 1945).
+# ---------------------------------------------------------------------------------------------------------------
+import html as _html
+
+INTL = {
+    'charter-of-the-united-nations': dict(
+        url='https://www.un.org/es/about-us/un-charter/full-text', pre='Preámbulo', end='\nÓrganos principales\n',
+        art=r'Artículo (\d+)', head=r'^Capítulo [IVX]+\s*:', title='Carta de las Naciones Unidas',
+        about='Firmada en San Francisco el 26 de junio de 1945; en vigor desde el 24 de octubre de 1945. Texto en '
+              'español (uno de los cinco textos igualmente auténticos), publicado por las Naciones Unidas.'),
+}
+_BLOCK = r'</?(?:p|div|br|h[1-6]|li|ul|ol|tr|td|th|table|section|article|header|footer|nav)[^>]*>'
+
+
+def _page_text(raw):
+    s = raw.decode('utf-8', 'replace')
+    s = re.sub(r'(?is)<(script|style)\b.*?</\1>', '', s)
+    s = re.sub(r'(?i)' + _BLOCK, '\n', s)
+    s = _html.unescape(re.sub(r'<[^>]+>', '', s)).replace('\u00a0', ' ')
+    return '\n'.join(line.strip() for line in s.split('\n') if line.strip())
+
+
+def _units(m, t):
+    a = t.index('\n%s\n' % m['pre']) + 1
+    body = t[a:t.index(m['end'], a)]
+    art = re.compile(r'^%s$' % m['art'])
+    isHead = (lambda x: bool(re.match(m['head'], x))) if m['head'] else (lambda x: False)
+    files, heads, cur, pend = {}, [], 'preambule', []
+    buf = {'preambule': []}
+    labels = {'preambule': 'Preámbulo'}
+    for line in body.split('\n')[1:]:
+        mm = art.match(line)
+        if mm:
+            n = 1 if mm.group(1) == 'premier' else int(mm.group(1))
+            cur = 'art-%03d' % n
+            labels[cur] = line
+            buf[cur] = []
+            heads += ['- %s (antes del %s)' % (h, line) for h in pend]
+            pend = []
+        elif isHead(line):
+            pend.append(line)
+        else:
+            buf[cur].append(line)
+    for k, lines in buf.items():
+        files[k] = '# %s\n\n%s\n' % (labels[k], '\n\n'.join(lines))
+    if heads:
+        files['structure'] = '# Structure\n\n' + '\n'.join(heads) + '\n'
+    order = ['preambule'] + sorted(k for k in files if k.startswith('art-'))
+    drop = [m['pre']] + [labels[k] for k in order[1:]]
+    src_lines = [x for x in body.split('\n') if x not in drop and not isHead(x)]
+    src = re.sub(r'\s+', ' ', ' '.join(src_lines)).strip()
+    got = [re.sub(r'\s+', ' ', files[k].split('\n', 1)[1]).strip() for k in order]
+    ok = sum(1 for g in got if g in src)
+    return files, ok, len(order), ' '.join(got) == src
+
+
+def international():
+    import datetime
+    root = Path(__file__).resolve().parents[2]
+    for name, m in INTL.items():
+        req = urllib.request.Request(m['url'], headers={'User-Agent': 'Mozilla/5.0'})
+        raw = urllib.request.urlopen(req, timeout=120).read()
+        files, ok, n, equal = _units(m, _page_text(raw))
+        print('%s: %d/%d units match; whole text equal: %s' % (name, ok, n, equal))
+        if ok != n or not equal:
+            sys.exit(1)
+        files['README'] = ('# %s\n\nTexto de referencia nombrado por el Artículo 16 de la Constitución de la República de '
+                           'Cuba. No es legislación cubana.\n\n- %s\n- Fuente: <%s>, consultada el %s; sha256 de la '
+                           'página: %s\n- Un archivo por unidad: preámbulo, artículos y structure.md (títulos de los '
+                           'capítulos).\n') % (m['title'], m['about'], m['url'], datetime.date.today().isoformat(),
+                                                hashlib.sha256(raw).hexdigest())
+        d = root / 'international' / name
+        d.mkdir(parents=True, exist_ok=True)
+        for k, v in files.items():
+            (d / (k + '.md')).write_text(v, encoding='utf-8', newline='\n')
+
+
+if __name__ == '__main__' and '--international' in sys.argv:
+    international()
+elif __name__ == '__main__':
     main()
