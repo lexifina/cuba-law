@@ -1,0 +1,9 @@
+# Resolución Nº 140/05 - Norma técnica NRIAL 117 sobre fríjol en conserva
+
+- Tipo: Resolución
+- Número: 140-05
+- Fecha del texto (FAOLEX): 2005-04-13
+- En vigor desde: 2005-07-28
+- Publicación: Gaceta Oficial Nº 35, 28 de julio de 2005, pág. 571.
+- Texto: PDF de FAOLEX <https://faolex.fao.org/docs/pdf/cub60366.pdf> (copia secundaria), sin corregir
+- Registro: <https://faolex.fao.org/en/documents/LEX-FAOC060366/resolucion-n-140-05-norma-tecnica-nrial-117-sobre-frijol-en-cub-2005>
