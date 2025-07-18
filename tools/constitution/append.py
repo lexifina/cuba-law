@@ -215,7 +215,52 @@ def international():
             (d / (k + '.md')).write_text(v, encoding='utf-8', newline='\n')
 
 
+
+# ---------------------------------------------------------------------------------------------------------------
+# constitucion/notes.json: la nota de la Gaceta Oficial sobre la reforma del Artículo 127 (2025)
+#
+#     python -X utf8 tools/constitution/append.py --notes <goc-2025-ex56.txt>
+#
+# <goc-2025-ex56.txt> es la capa de texto del PDF de la Gaceta Oficial No. 56 Extraordinaria (16-09-2025),
+# sha256 c0d561730ee96e55646b4ab601fa87bbb3e4c0f0a2c89d5093f84d5e2c748052. Las citas deben figurar en ese texto
+# (espacios normalizados, guiones de corte de línea unidos): "N/N". Commit con Kind: documentation.
+# ---------------------------------------------------------------------------------------------------------------
+GOC56 = 'https://www.gacetaoficial.gob.cu/sites/default/files/goc-2025-ex56_0.pdf'
+GOC56_QUOTES = [
+    'Artículo 1. Se suprime el párrafo segundo del Artículo 127 de la Constitución de la República, el que queda '
+    'redactado de la manera siguiente:',
+    'PRIMERA: La presente Ley de Reforma Constitucional entra en vigor a partir de su aprobación.',
+    'SEGUNDA: Se encarga al Ministerio de Justicia para que realice una edición concordada de la Constitución de la '
+    'República, conforme a la presente Ley de Reforma Constitucional.',
+]
+NOTES_LINE = ('Nota de la Gaceta Oficial sobre la reforma del Artículo 127 (Ley de Reforma Constitucional de 18 de julio '
+              'de 2025, GOC-2025-418-EX56): [notes.json](notes.json).')
+
+
+def goc_notes(txt):
+    import json
+    t = re.sub(r'\s+', ' ', re.sub(r'-\n', '', Path(txt).read_text(encoding='utf-8'))).replace('“', '"').replace('”', '"')
+    ok = sum(1 for q in GOC56_QUOTES if q in t)
+    print('%d/%d quotes found' % (ok, len(GOC56_QUOTES)))
+    if ok != len(GOC56_QUOTES):
+        sys.exit(1)
+    data = {'status': [], 'notes': [
+        {'provision': 'Artículo 127', 'note': ' '.join(GOC56_QUOTES) + ' (Ley de Reforma Constitucional, aprobada el '
+                                               '18 de julio de 2025; Gaceta Oficial No. 56 Extraordinaria de 16 de '
+                                               'septiembre de 2025, GOC-2025-418-EX56, pp. 284-285)',
+         'source': GOC56}]}
+    base = Path(__file__).resolve().parents[2] / 'constitucion'
+    (base / 'notes.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8',
+                                     newline='\n')
+    readme = base / 'README.md'
+    body = readme.read_text(encoding='utf-8')
+    if NOTES_LINE not in body:
+        readme.write_text(body.rstrip('\n') + '\n\n' + NOTES_LINE + '\n', encoding='utf-8', newline='\n')
+
+
 if __name__ == '__main__' and '--international' in sys.argv:
     international()
+elif __name__ == '__main__' and '--notes' in sys.argv:
+    goc_notes(sys.argv[sys.argv.index('--notes') + 1])
 elif __name__ == '__main__':
     main()

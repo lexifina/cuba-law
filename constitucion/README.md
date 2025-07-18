@@ -253,3 +253,5 @@ Constitución · 2 versions, from 2019-04-10 (latest in force: 2025-07-18) · <h
 | Preámbulo | [preambulo.md](preambulo.md) | 0 |  |
 
 Artículo 127 as reformed by the Ley de Reforma Constitucional of 18 July 2025 (in force on approval): official text from the Gaceta Oficial No. 56 Extraordinaria of 16 September 2025 (GOC-2025-418-EX56, <https://www.gacetaoficial.gob.cu/sites/default/files/goc-2025-ex56_0.pdf>, sha256 c0d561730ee96e55646b4ab601fa87bbb3e4c0f0a2c89d5093f84d5e2c748052).
+
+Nota de la Gaceta Oficial sobre la reforma del Artículo 127 (Ley de Reforma Constitucional de 18 de julio de 2025, GOC-2025-418-EX56): [notes.json](notes.json).
