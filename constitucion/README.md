@@ -1,6 +1,6 @@
 # Constitución de la República de Cuba (2019)
 
-Constitución · 1 versions, from 2019-04-10 (latest in force: 2019-04-10) · <https://www.gacetaoficial.gob.cu/sites/default/files/goc-2019-ex5.pdf>
+Constitución · 2 versions, from 2019-04-10 (latest in force: 2025-07-18) · <https://www.gacetaoficial.gob.cu/sites/default/files/goc-2019-ex5.pdf>
 
 | Provision | File | Changes | Last changed |
 | --- | --- | ---: | --- |
@@ -130,7 +130,7 @@ Constitución · 1 versions, from 2019-04-10 (latest in force: 2019-04-10) · <h
 | Artículo 124 | [art-124.md](art-124.md) | 0 |  |
 | Artículo 125 | [art-125.md](art-125.md) | 0 |  |
 | Artículo 126 | [art-126.md](art-126.md) | 0 |  |
-| Artículo 127 | [art-127.md](art-127.md) | 0 |  |
+| Artículo 127 | [art-127.md](art-127.md) | 1 | 2025-07-18 |
 | Artículo 128 | [art-128.md](art-128.md) | 0 |  |
 | Artículo 129 | [art-129.md](art-129.md) | 0 |  |
 | Artículo 130 | [art-130.md](art-130.md) | 0 |  |
@@ -251,3 +251,5 @@ Constitución · 1 versions, from 2019-04-10 (latest in force: 2019-04-10) · <h
 | Disposición transitoria decimosegunda | [dis-transitoria-12.md](dis-transitoria-12.md) | 0 |  |
 | Disposición transitoria decimotercera | [dis-transitoria-13.md](dis-transitoria-13.md) | 0 |  |
 | Preámbulo | [preambulo.md](preambulo.md) | 0 |  |
+
+Artículo 127 as reformed by the Ley de Reforma Constitucional of 18 July 2025 (in force on approval): official text from the Gaceta Oficial No. 56 Extraordinaria of 16 September 2025 (GOC-2025-418-EX56, <https://www.gacetaoficial.gob.cu/sites/default/files/goc-2025-ex56_0.pdf>, sha256 c0d561730ee96e55646b4ab601fa87bbb3e4c0f0a2c89d5093f84d5e2c748052).
