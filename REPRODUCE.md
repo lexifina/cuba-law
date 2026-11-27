@@ -93,3 +93,8 @@ Model use at data-build time:
 - none
 - none
 - none
+
+<!-- faolex:start -->
+## FAOLEX copies (leyes/, decretos-leyes/, decretos/, resoluciones/, ...)
+
+Records come from the public FAOLEX sitemaps (URLs whose slug ends -cub-YYYY). Each instrument is one commit at noon America/Havana on its in-force day: the day its own entry-into-force provision sets, otherwise its Gaceta Oficial publication date; instruments with neither are held. Folders are <tipo>/<año>/<número>-<objeto>/ with one file per article (art-001.md) or texto.md. Scripts: Lexifina's build scripts (cu_fetch.py, cu_build.py). <!-- faolex:end -->
