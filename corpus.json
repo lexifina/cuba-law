@@ -1,0 +1,21 @@
+{
+ "corpus": "cu/national/acts",
+ "path": "cuba/national/acts",
+ "acts": 7,
+ "future_branch": "future",
+ "publisher": "Gaceta Oficial de la República de Cuba (Ministerio de Justicia)",
+ "name": "Cuba",
+ "code": "CU",
+ "language": "es",
+ "coverage": "7 acts, 7 dated versions from 2014-06-17 to 2022-12-01; current text only, as the publisher gave it",
+ "history": "current-only",
+ "history_from": "2014-06-17",
+ "record_to": "2026-10-30",
+ "checked_on": "2026-10-30",
+ "record_note": "Publisher: Gaceta Oficial de la República de Cuba (Ministerio de Justicia).",
+ "in_force_trailer": "In-force",
+ "citation": {
+  "file": "([^/]+)/art-0*([0-9]+)\\.md",
+  "cites": "[Aa]rt(í|i)?(culo|\\.)? ?{n}([^0-9]|$)"
+ }
+}
