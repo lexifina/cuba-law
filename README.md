@@ -78,7 +78,7 @@ Las cinco normas tal como se aprobaron se atribuyen a la propia ley (`Ley No. 15
 
 Véase [`LICENSE`](LICENSE). El sitio de la Gaceta Oficial no indica ninguna licencia; los textos jurídicos oficiales se reproducen como referencia, con atribución a quien los publica. La organización de este repositorio por Lexifina, sus mensajes de commit y sus herramientas pueden reutilizarse conforme a la licencia Creative Commons Atribución 4.0 Internacional.
 
-Ningún modelo de IA escribió, tradujo ni corrigió texto normativo, y ninguno se ejecuta durante la compilación; los scripts los escribió Claude Code con Claude Opus 5.5 (véase [`REPRODUCE.md`](REPRODUCE.md)).
+Ningún modelo de IA escribió, tradujo ni corrigió texto normativo, y ninguno se ejecuta durante la compilación; los scripts los escribió an AI model con an AI model (véase [`REPRODUCE.md`](REPRODUCE.md)).
 
 Esta es una traducción de la versión inglesa ([README.en.md](README.en.md)); si difieren, prevalece la versión inglesa.
 
