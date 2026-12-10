@@ -78,7 +78,7 @@ The five acts as enacted are credited to the law itself (`Ley No. 151/2022`). Th
 
 See [`LICENSE`](LICENSE). The Gaceta Oficial's site states no licence; the official legal texts are reproduced for reference with attribution to the publisher. Lexifina's arrangement of this repository, its commit messages and tools may be reused under the Creative Commons Attribution 4.0 International licence.
 
-No AI model wrote, translated or corrected legal text, and none runs at build time; the scripts were written by Claude Code running Claude Opus 5.5 (see [`REPRODUCE.md`](REPRODUCE.md)).
+No AI model wrote, translated or corrected legal text, and none runs at build time; the scripts were written by an AI model (see [`REPRODUCE.md`](REPRODUCE.md)).
 
 ## Visualisations
 
