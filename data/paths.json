@@ -1,0 +1,13 @@
+{
+"layout": "law folders inside their kind folder",
+"since": "2026-12-17",
+"note": "Law folders that sat at the top of the repository until 2026-12-17 moved into their kind folder then; paths maps each old top-level folder (the act id) to its folder now. Every other folder kept its path.",
+"paths": {
+"codigo-civil": "codigos/1987/codigo-civil",
+"codigo-de-las-familias": "codigos/2022/codigo-de-las-familias",
+"codigo-de-procesos": "codigos/2021/codigo-de-procesos",
+"codigo-de-trabajo": "codigos/2013/codigo-de-trabajo",
+"codigo-penal": "codigos/2022/codigo-penal",
+"ley-del-proceso-penal": "leyes/2021/ley-del-proceso-penal"
+}
+}

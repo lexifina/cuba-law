@@ -13,7 +13,7 @@ Forma parte de [lexifina/global-law](https://github.com/lexifina/global-law), un
 
 **Qué contiene ahora:** la Constitución de 2019 y seis códigos y leyes (el Código Civil, el Código Penal, el Código de las Familias, el Código de Procesos, la Ley del Proceso Penal y el Código de Trabajo), cada uno en una versión, con 3484 disposiciones en total. [`data/versions.json`](data/versions.json) enumera cada norma con sus versiones; [`data/laws.csv`](data/laws.csv) enumera las seis leyes que el registro menciona.
 
-Cada norma es una carpeta con su nombre (`constitucion/`, `codigo-penal/`, `codigo-de-trabajo/`), con un archivo por artículo: `codigo-de-trabajo/art-001.md` es el Artículo 1 del Código de Trabajo, Ley No. 116/2013. El preámbulo y cada disposición especial, transitoria y final tienen su propio archivo (`preambulo.md`, `dis-final-01.md`), y el `README.md` de cada carpeta enumera sus disposiciones.
+Cada norma es una carpeta con su nombre (`constitucion/`, `codigos/2022/codigo-penal/`, `codigos/2013/codigo-de-trabajo/`), con un archivo por artículo: `codigos/2013/codigo-de-trabajo/art-001.md` es el Artículo 1 del Código de Trabajo, Ley No. 116/2013. El preámbulo y cada disposición especial, transitoria y final tienen su propio archivo (`preambulo.md`, `dis-final-01.md`), y el `README.md` de cada carpeta enumera sus disposiciones.
 
 El texto está en español, tal como lo publica la Gaceta Oficial. Este registro no incluye una traducción al inglés.
 
@@ -21,9 +21,9 @@ El texto está en español, tal como lo publica la Gaceta Oficial. Este registro
 
 | Pregunta | Comando |
 | --- | --- |
-| Todos los cambios del Artículo 1 del Código de Trabajo | `git log -p --word-diff -- codigo-de-trabajo/art-001.md` |
-| ¿Qué norma escribió cada línea del Artículo 1? | `git blame codigo-de-trabajo/art-001.md` |
-| Todas las versiones del Código de Trabajo, con el día en que entró en vigor cada una | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- codigo-de-trabajo ":(exclude)codigo-de-trabajo/README.md"` |
+| Todos los cambios del Artículo 1 del Código de Trabajo | `git log -p --word-diff --follow -- codigos/2013/codigo-de-trabajo/art-001.md` |
+| ¿Qué norma escribió cada línea del Artículo 1? | `git blame codigos/2013/codigo-de-trabajo/art-001.md` |
+| Todas las versiones del Código de Trabajo, con el día en que entró en vigor cada una | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- codigos/2013/codigo-de-trabajo codigo-de-trabajo ":(exclude)*/README.md"` |
 | El Artículo 1 vigente al 1 de enero de 2020 | `python tools/on.py 2020-01-01 codigo-de-trabajo art-001` |
 
 **Fuera de git**, también alojamos este registro de forma pública y gratuita:
@@ -40,7 +40,7 @@ Ambos asistentes leen el registro a través del conector gratuito Global law (MC
 ```sh
 git clone --depth 1 https://github.com/lexifina/global-law && cd global-law
 python3 tools/countries.py add cuba/national/acts
-python3 tools/law.py show 2026-01-01 cuba/national/acts/codigo-de-trabajo/art-001.md
+python3 tools/law.py show 2026-01-01 cuba/national/acts/codigos/2013/codigo-de-trabajo/art-001.md
 ```
 
 Abierto en Claude Code, Cursor, VS Code o Codex, el clon también inicia un servidor MCP local con las mismas herramientas ([MCP.md](https://github.com/lexifina/global-law/blob/main/MCP.md)).

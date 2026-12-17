@@ -15,7 +15,7 @@
  "record_note": "Publisher: Gaceta Oficial de la República de Cuba (Ministerio de Justicia).",
  "in_force_trailer": "In-force",
  "citation": {
-  "file": "([^/]+)/art-0*([0-9]+)\\.md",
+  "file": "(?:(?:codigos|leyes)/[0-9]{4}/)?([^/]+)/art-0*([0-9]+)\\.md",
   "cites": "[Aa]rt(í|i)?(culo|\\.)? ?{n}([^0-9]|$)"
  }
 }
