@@ -13,7 +13,7 @@ Part of [lexifina/global-law](https://github.com/lexifina/global-law), one git h
 
 **What is in it now:** the Constitution of 2019 and six codes and laws (the Código Civil, the Código Penal, the Código de las Familias, the Código de Procesos, the Ley del Proceso Penal and the Código de Trabajo), each in one version, with 3,484 provisions in all. [`data/versions.json`](data/versions.json) lists every act with its versions; [`data/laws.csv`](data/laws.csv) lists the six laws the record names.
 
-Each act is a folder named after it (`constitucion/`, `codigo-penal/`, `codigo-de-trabajo/`), with one file per article: `codigo-de-trabajo/art-001.md` is Artículo 1 of the Código de Trabajo, Ley No. 116/2013. The preamble and each special, transitional and final provision have files of their own (`preambulo.md`, `dis-final-01.md`), and each folder's `README.md` lists its provisions.
+Each act is a folder named after it (`constitucion/`, `codigos/2022/codigo-penal/`, `codigos/2013/codigo-de-trabajo/`), with one file per article: `codigos/2013/codigo-de-trabajo/art-001.md` is Artículo 1 of the Código de Trabajo, Ley No. 116/2013. The preamble and each special, transitional and final provision have files of their own (`preambulo.md`, `dis-final-01.md`), and each folder's `README.md` lists its provisions.
 
 The text is in Spanish, as the Gaceta Oficial prints it. An English translation is not part of this record.
 
@@ -21,9 +21,9 @@ The text is in Spanish, as the Gaceta Oficial prints it. An English translation 
 
 | Question | Command |
 | --- | --- |
-| Every change to Article 1 of the Código de Trabajo | `git log -p --word-diff -- codigo-de-trabajo/art-001.md` |
-| Which act wrote each line of Article 1? | `git blame codigo-de-trabajo/art-001.md` |
-| Every version of the Código de Trabajo, with the day each took effect | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- codigo-de-trabajo ":(exclude)codigo-de-trabajo/README.md"` |
+| Every change to Article 1 of the Código de Trabajo | `git log -p --word-diff --follow -- codigos/2013/codigo-de-trabajo/art-001.md` |
+| Which act wrote each line of Article 1? | `git blame codigos/2013/codigo-de-trabajo/art-001.md` |
+| Every version of the Código de Trabajo, with the day each took effect | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- codigos/2013/codigo-de-trabajo codigo-de-trabajo ":(exclude)*/README.md"` |
 | Article 1 as in force on 1 January 2020 | `python tools/on.py 2020-01-01 codigo-de-trabajo art-001` |
 
 **Outside git**, we also host this record publicly, for free:
@@ -40,7 +40,7 @@ Both assistants read the record through the free Global law connector (MCP, `htt
 ```sh
 git clone --depth 1 https://github.com/lexifina/global-law && cd global-law
 python3 tools/countries.py add cuba/national/acts
-python3 tools/law.py show 2026-01-01 cuba/national/acts/codigo-de-trabajo/art-001.md
+python3 tools/law.py show 2026-01-01 cuba/national/acts/codigos/2013/codigo-de-trabajo/art-001.md
 ```
 
 Opened in Claude Code, Cursor, VS Code or Codex, the clone also starts a local MCP server with the same tools ([MCP.md](https://github.com/lexifina/global-law/blob/main/MCP.md)).
